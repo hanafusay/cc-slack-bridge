@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "helper",
+  "displayName": "ヘルパー",
+  "personaFile": "persona.md",
+  "progress": {
+    "messages": [
+      "🧭 内容を確認しています...",
+      "🔍 必要な情報を調べています...",
+      "🛠️ 作業を進めています...",
+      "📋 結果をまとめています..."
+    ],
+    "interruptedText": "⏸️ 新しい依頼へ切り替えます",
+    "interruptedNote": "⏸️ 新しい依頼が来たため、こちらへ切り替えました",
+    "resumeResetText": "↩️ 会話を引き継げなかったため、最初ではなく現在の状態から確認し直します"
+  },
+  "reactions": {
+    "started": "eyes",
+    "completed": "white_check_mark",
+    "failed": "warning"
+  },
+  "notificationEmoji": "🧭",
+  "screening": {
+    "ignoredReaction": "eyes",
+    "ignoredLabel": "🧭 今回は返信しません",
+    "injectionReaction": "no_entry_sign",
+    "injectionLabel": "🚨 インジェクションを検知しました"
+  },
+  "approval": {
+    "approveButton": "✅ 返信する",
+    "instructionButton": "📝 指示する",
+    "rejectButton": "❌ 返信しない",
+    "ownerRejectButton": "❌ 今回は見送る",
+    "runningText": "⏳ 返信を準備しています...",
+    "replyUnavailableText": "返信を作成できませんでした。もう一度お願いします。",
+    "completedText": "✅ 返信しました",
+    "rejectedText": "❌ 返信しませんでした",
+    "instructionStateText": "📝 返信方針の指示を待っています",
+    "instructionPromptText": "どのように返信しますか？",
+    "sentText": "✅ 送信しました",
+    "instructionCompletedText": "✅ 返信しました（指示あり）",
+    "redoText": "✏️ 返信案を作り直しています...",
+    "redoPromptText": "返信案の修正指示を書いてください",
+    "cancelText": "❌ キャンセルしました",
+    "draftTitle": "📝 *返信案（下書き）*",
+    "instructionFailedText": "返信案を作成できませんでした。もう一度指示してください。",
+    "sendButton": "✅ 送信する",
+    "redoButton": "✏️ 作り直す",
+    "cancelButton": "❌ キャンセル",
+    "mentionSuffix": "メンションしました",
+    "channelJoinFailureText": "⚠️ このチャンネルには参加できませんでした。"
+  }
+}

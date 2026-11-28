@@ -1,0 +1,29 @@
+logs/
+# 末尾のスラッシュを付けない: worktreeへはsymlinkで持ち込まれ、symlinkはディレクトリ扱いに
+# ならないため `node_modules/` では無視されず、git add -A で誤ってcommitされる
+node_modules
+data/
+.env
+.playwright-cli/
+schedule-config.json.bak
+routines.json.bak
+.qa-reports/
+/.agents/
+.superpowers/
+.worktrees/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local settings and integrations
+/local/
+/schedule-config.json
+/allowlist.json
+/bot-profiles/*
+!/bot-profiles/assistant/
+!/bot-profiles/assistant/**
+!/bot-profiles/helper/
+!/bot-profiles/helper/**
+!/bot-profiles/gal/
+!/bot-profiles/gal/**
+/deploy/mac/launchd/*.plist

@@ -1,0 +1,7 @@
+allow_login_shell = false
+default_permissions = "example"
+approval_policy = "never"
+
+[permissions.example.filesystem]
+":root" = "deny"
+":minimal" = "read"

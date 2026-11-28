@@ -1,0 +1,33 @@
+{
+  "_comment": "Example only. Replace channel/user IDs and paths before use; do not commit real personal IDs or secrets.",
+  "slack": {
+    "channel": "C_EXAMPLE_TASKS",
+    "mentionChannel": "C_EXAMPLE_MENTIONS",
+    "authorizedUser": "U_EXAMPLE_OWNER"
+  },
+  "defaults": {
+    "botProfile": "assistant",
+    "cwd": "/path/to/workspace",
+    "claudeModel": "sonnet",
+    "listenerClaudeModel": "sonnet",
+    "codexModel": "gpt-5.5",
+    "timeoutMinutes": 30,
+    "maxTurns": 50,
+    "engine": "claude",
+    "streaming": false
+  },
+  "runtime": { "bot": "assistant" },
+  "bots": {
+    "assistant": {
+      "profile": "assistant",
+      "allowedUsers": ["U_EXAMPLE_OWNER"],
+      "channelPolicy": "all-visible",
+      "defaultWorkspace": "assistant",
+      "unmappedChannelPolicy": "use-default",
+      "channelOverrides": {}
+    }
+  },
+  "workspaces": {
+    "assistant": { "cwd": "/path/to/workspace" }
+  }
+}

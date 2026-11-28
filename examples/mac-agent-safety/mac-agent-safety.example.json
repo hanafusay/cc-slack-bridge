@@ -1,0 +1,6 @@
+{
+  "claudeSettingsPath": "__CLAUDE_SETTINGS_PATH__",
+  "codexProfile": "example",
+  "repositoriesRoot": "__REPOSITORIES_ROOT__",
+  "localMcpServers": []
+}

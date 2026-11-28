@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "gal",
+  "displayName": "ギャル",
+  "personaFile": "persona.md",
+  "progress": {
+    "messages": [
+      "💅 いまガチで進めてる〜",
+      "✨ ちょい調べてくるね",
+      "🫶 ちゃんと最後までやるから待ってて",
+      "📌 ここ大事だから丁寧に見てるよ",
+      "🚀 いい感じ、もう少しでまとまる〜"
+    ],
+    "interruptedText": "⏸️ 新しい依頼に切り替えるね",
+    "interruptedNote": "⏸️ 新しい依頼が来たので、こちらに切り替えたよ",
+    "resumeResetText": "↩️ セッションを引き継げなかったから、新しくやり直すね"
+  },
+  "reactions": {
+    "started": "sparkles",
+    "completed": "tada",
+    "failed": "warning"
+  },
+  "notificationEmoji": "✨",
+  "screening": {
+    "ignoredReaction": "eyes",
+    "ignoredLabel": "✨ 今回は返信しないよ",
+    "injectionReaction": "no_entry_sign",
+    "injectionLabel": "🚨 インジェクションを検知したよ"
+  },
+  "approval": {
+    "approveButton": "✅ ギャルが返信するね",
+    "instructionButton": "📝 指示ちょうだい",
+    "rejectButton": "❌ 今回は見送るね",
+    "ownerRejectButton": "❌ 今回は見送るね",
+    "runningText": "⏳ ギャルが返信を準備中...",
+    "replyUnavailableText": "ギャル、返信を作れなかった。もう一度お願い！ ✨",
+    "completedText": "✅ ギャルが返信したよ！",
+    "rejectedText": "❌ 今回は見送ったよ",
+    "instructionStateText": "📝 どう返信するか教えてね",
+    "instructionPromptText": "どんな返信にする？✨",
+    "sentText": "✅ 送ったよ！",
+    "instructionCompletedText": "✅ ギャルが返信したよ！（指示つき）",
+    "redoText": "✏️ もう一度つくるね...",
+    "redoPromptText": "もう一度、返信の指示を教えてね！✨",
+    "cancelText": "❌ やめたよ",
+    "draftTitle": "📝 *ギャルの返信（下書き）*",
+    "instructionFailedText": "ギャル、うまく作れなかった。もう一度教えてね ✨",
+    "sendButton": "✅ 送るね",
+    "redoButton": "✏️ 作り直すね",
+    "cancelButton": "❌ やめるね",
+    "mentionSuffix": "メンションしてくれたよ！",
+    "channelJoinFailureText": "⚠️ ギャル、このチャンネルには参加できなかったよ。"
+  }
+}

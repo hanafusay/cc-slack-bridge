@@ -1,0 +1,22 @@
+{
+  "name": "cc-slack-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Slack <-> Claude Code / Codex bridge: realtime responses + session management",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "dependencies": {
+    "@slack/bolt": "4.6.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.2",
+    "yaml": "2.8.1"
+  },
+  "license": "MIT"
+}

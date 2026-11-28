@@ -1,0 +1,4 @@
+# This is the only passwordless sudo permission granted for DNS auto-recovery
+# (lib/runtime/dns-recovery.mjs). It allows exactly two fixed commands used to reset
+# macOS's local resolver cache; it is not a general shell or restart grant.
+example-user ALL=(root) NOPASSWD: /usr/bin/dscacheutil -flushcache, /usr/bin/killall -HUP mDNSResponder

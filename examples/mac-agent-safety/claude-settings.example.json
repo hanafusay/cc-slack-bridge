@@ -1,0 +1,41 @@
+{
+  "allowedMcpServers": [
+    {
+      "serverUrl": "https://mcp.example.test/anthropic"
+    }
+  ],
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "blockReadsOutsideWorkingDirectories": true,
+    "allow": [],
+    "deny": [
+      "Read(//private/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "allowRead": [
+        "__REPOSITORIES_ROOT__"
+      ],
+      "denyRead": [
+        "/private"
+      ],
+      "allowWrite": [
+        "__REPOSITORIES_ROOT__"
+      ],
+      "denyWrite": [
+        "/private"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "mcp.example.test"
+      ],
+      "strictAllowlist": true
+    }
+  }
+}
