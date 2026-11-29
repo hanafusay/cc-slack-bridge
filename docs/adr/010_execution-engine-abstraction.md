@@ -22,7 +22,7 @@ Claude CodeとCodex CLIでは、起動引数、セッション再開、進捗イ
 - 共通戻り値は `result`、`cost`、`sessionId`、`numTurns`、`isError`、`subtype`、`errorDetail` とする
 - 進捗通知は共通形式へ変換して返す
 - workspaceごとの直列化はengineに関係なく `runSkill()` 側で行う
-- engineとmodelは `schedule-config.json` で切り替える
+- engineとmodelは `config.json` で切り替える
 
 ## 検討した代替案
 

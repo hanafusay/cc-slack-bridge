@@ -206,7 +206,7 @@ describe('runSkill — serialize（他の実行を待つか）', () => {
     runWorkspaceExecution.mockClear();
   });
 
-  it('既定では workspace の列に並ぶ（定期実行はこちら）', async () => {
+  it('既定では workspace の列に並ぶ', async () => {
     await runSkill({ ...baseParams });
     expect(runWorkspaceExecution).toHaveBeenCalledTimes(1);
     expect(runWorkspaceExecution.mock.calls[0][0]).toBe('assistant');

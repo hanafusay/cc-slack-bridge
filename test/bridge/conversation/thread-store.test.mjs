@@ -21,7 +21,7 @@ function storeFixture(initial = {}) {
 afterEach(() => directories.splice(0).forEach((path) => rmSync(path, { recursive: true, force: true })));
 
 describe('thread store engine ledger', () => {
-  it('fails closed on a legacy store instead of silently starting a new session', async () => {
+  it('fails closed on an unsupported store instead of silently starting a new session', async () => {
     const { filePath, store } = storeFixture({
       '1.000001': {
         channel: 'C_ONE', sessionId: 'secret-legacy-session', engine: 'claude',
@@ -30,10 +30,10 @@ describe('thread store engine ledger', () => {
     const original = readFileSync(filePath, 'utf8');
 
     expect(() => store.getThread('C_ONE', '1.000001'))
-      .toThrow('Thread store migration required');
+      .toThrow('Thread store format is invalid');
     await expect(store.saveThread('C_TWO', '2.000002', {
       workspaceId: 'assistant', sessions: { claude: { sessionId: 'new-session' } },
-    })).rejects.toThrow('Thread store migration required');
+    })).rejects.toThrow('Thread store format is invalid');
     expect(readFileSync(filePath, 'utf8')).toBe(original);
 
     try { store.getThread('C_ONE', '1.000001'); } catch (error) {

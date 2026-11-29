@@ -15,14 +15,20 @@ SlackからClaude Code / Codex CLIを呼び出すブリッジです。
 ```bash
 npm ci
 cp .env.example .env
-cp schedule-config.example.json schedule-config.json
+cp config.example.json config.json
 cp allowlist.example.json allowlist.json
 ```
 
 `.env`にSlackの認証情報を設定します。
-`schedule-config.json`にはチャンネル、利用者、workspaceの絶対パス、実行エンジンを設定します。
+`config.json`にはチャンネル、利用者、workspaceの絶対パス、実行エンジンを設定します。
 `allowlist.json`にも同じ管理者のSlackユーザーIDを登録します。
 実設定・認証情報・ログ・実行状態はGit管理から除外しています。
+
+旧バージョンで`schedule-config.json`を使っている場合は、listenerを停止した状態で`config.json`へリネームしてから起動します。
+
+```bash
+mv schedule-config.json config.json
+```
 
 Macの実行制限は、次のexampleをホームディレクトリへ配置します。
 

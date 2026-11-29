@@ -14,7 +14,7 @@ vi.mock('../../../lib/config/config.mjs', () => ({
   }),
 }));
 vi.mock('../../../lib/config/workspace-config.mjs', () => ({
-  resolveWorkspaceForSkill: () => ({ workspaceId: 'assistant', cwd: '/workspace/assistant' }),
+  resolveWorkspaceForExecution: () => ({ workspaceId: 'assistant', cwd: '/workspace/assistant' }),
 }));
 import { registerDraftCreateAction } from '../../../lib/bridge/approval/draft-create.mjs';
 describe('draft action authorization', () => {

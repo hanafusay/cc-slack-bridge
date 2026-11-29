@@ -15,7 +15,7 @@ export default defineConfig({
       // load-env 自体の挙動は test/shared/load-env.test.mjs が subprocess で検証
       // しており、この設定の影響を受けない。
       CC_SLACK_BRIDGE_DISABLE_DOTENV: '1',
-      CC_SLACK_BRIDGE_CONFIG_PATH: fileURLToPath(new URL('./schedule-config.example.json', import.meta.url)),
+      CC_SLACK_BRIDGE_CONFIG_PATH: fileURLToPath(new URL('./config.example.json', import.meta.url)),
       CC_SLACK_BRIDGE_ALLOWLIST_PATH: fileURLToPath(new URL('./allowlist.example.json', import.meta.url)),
       SLACK_WORKSPACE_URL: 'https://example.slack.com',
     },

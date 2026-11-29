@@ -18,7 +18,7 @@ listener経路の進捗表示にはSlackのネイティブストリーミング�
 
 ## 決定
 
-- `schedule-config.json` の `defaults.streaming` で切り替え、既定はOFFにする
+- `config.json` の `defaults.streaming` で切り替え、既定はOFFにする
 - ストリーミング対象はスレッド内返信を持つlistener経路に限定する
 - `lib/bridge/slack/stream-reply.mjs` がSlackストリームへの差分送信を担当する
 - 進捗イベントは `lib/bridge/conversation/progress-reporters.mjs` で共通形式から変換する

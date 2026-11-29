@@ -1,6 +1,6 @@
 # 04. アシスタント人格
 
-Mac listenerの既定プロフィールは `assistant` とする。`schedule-config.json`で別のボットプロフィールを選んだ場合は、選択したプロフィールで応答する。
+Mac listenerの既定プロフィールは `assistant` とする。`config.json`で別のボットプロフィールを選んだ場合は、選択したプロフィールで応答する。
 
 ## 人格設定の参照
 

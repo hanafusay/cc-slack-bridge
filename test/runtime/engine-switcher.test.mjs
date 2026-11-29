@@ -30,7 +30,6 @@ describe('switchDefaultEngine', () => {
     const configPath = path.join(tmp, 'runtime-config.json');
     fs.writeFileSync(configPath, JSON.stringify({
       defaults: { engine: 'claude' },
-      skills: {},
     }, null, 2));
 
     const result = await switchDefaultEngine({
@@ -43,12 +42,11 @@ describe('switchDefaultEngine', () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('schedule-config.json の defaults.engine を現在値から反転し listener を再起動する', async () => {
+  it('config.json の defaults.engine を現在値から反転し listener を再起動する', async () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'engine-switcher-test-'));
-    const configPath = path.join(tmp, 'schedule-config.json');
+    const configPath = path.join(tmp, 'config.json');
     fs.writeFileSync(configPath, JSON.stringify({
       defaults: { engine: 'claude', codexModel: 'gpt-5.4-mini' },
-      skills: {},
     }, null, 2));
     const runProcess = vi.fn().mockResolvedValue('');
 

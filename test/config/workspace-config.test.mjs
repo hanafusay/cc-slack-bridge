@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeWorkspaceConfig,
   resolveWorkspaceForChannel,
-  resolveWorkspaceForSkill,
+  resolveWorkspaceForExecution,
   WorkspaceConfigError,
   WorkspaceRouteRejectedError,
 } from '../../lib/config/workspace-config.mjs';
@@ -22,7 +22,6 @@ const legacyConfig = {
     authorizedUser: 'UOWNER',
     channel: 'CDEFAULT',
   },
-  skills: {},
 };
 
 const routedConfig = {
@@ -47,12 +46,11 @@ const routedConfig = {
   },
   defaults: { engine: 'codex' },
   slack: { authorizedUser: 'UOWNER', channel: 'C_SHARED_A' },
-  skills: {},
 };
 
 describe('normalizeWorkspaceConfig', () => {
   it('keeps the checked-in Mac example on Assistant and one shared assistant workspace', () => {
-    const example = JSON.parse(readFileSync(join(repoRoot, 'schedule-config.example.json'), 'utf8'));
+    const example = JSON.parse(readFileSync(join(repoRoot, 'config.example.json'), 'utf8'));
     const normalized = normalizeWorkspaceConfig(example);
 
     expect(normalized.legacy).toBe(false);
@@ -187,8 +185,7 @@ describe('resolveWorkspaceForChannel', () => {
     });
   });
 
-  // 応答ポリシー（要求11・ADR-017）: anyone/listed の2値。未指定は listed に倒し、
-  // Mac版等の既存設定の応答範囲を変えない。
+  // 応答ポリシーは anyone/listed の2値。未指定は listed として扱う。
   it('carries an explicit anyone respond policy through channel resolution', () => {
     const anyoneConfig = normalizeWorkspaceConfig({
       ...routedConfig,
@@ -255,8 +252,8 @@ describe('resolveWorkspaceForChannel', () => {
   });
 });
 
-describe('resolveWorkspaceForSkill', () => {
-  it('uses an explicit skill workspace before the bot default', () => {
+describe('resolveWorkspaceForExecution', () => {
+  it('uses an explicit execution workspace before the bot default', () => {
     const normalized = normalizeWorkspaceConfig({
       ...routedConfig,
       bots: {
@@ -267,18 +264,18 @@ describe('resolveWorkspaceForSkill', () => {
       },
     });
 
-    expect(resolveWorkspaceForSkill({
+    expect(resolveWorkspaceForExecution({
       normalizedConfig: normalized,
       workspaceId: 'workspace-a',
     })).toEqual({
       workspaceId: 'workspace-a',
       cwd: '/Users/example/workspaces/workspace-a',
       respondPolicy: 'listed',
-      source: 'skill',
+      source: 'execution',
     });
   });
 
-  it('uses the runtime bot default when a skill has no workspace', () => {
+  it('uses the runtime bot default when no explicit workspace is set', () => {
     const normalized = normalizeWorkspaceConfig({
       ...routedConfig,
       bots: {
@@ -289,7 +286,7 @@ describe('resolveWorkspaceForSkill', () => {
       },
     });
 
-    expect(resolveWorkspaceForSkill({ normalizedConfig: normalized })).toEqual({
+    expect(resolveWorkspaceForExecution({ normalizedConfig: normalized })).toEqual({
       workspaceId: 'workspace-main',
       cwd: '/Users/example/workspaces/workspace-main',
       respondPolicy: 'listed',
@@ -298,7 +295,7 @@ describe('resolveWorkspaceForSkill', () => {
   });
 
   it('uses defaults.cwd through the legacy default workspace', () => {
-    expect(resolveWorkspaceForSkill({
+    expect(resolveWorkspaceForExecution({
       normalizedConfig: normalizeWorkspaceConfig(legacyConfig),
     })).toEqual({
       workspaceId: 'legacy-default',
@@ -309,7 +306,7 @@ describe('resolveWorkspaceForSkill', () => {
   });
 
   it('rejects an unknown explicit workspace before execution', () => {
-    expect(() => resolveWorkspaceForSkill({
+    expect(() => resolveWorkspaceForExecution({
       normalizedConfig: normalizeWorkspaceConfig(routedConfig),
       workspaceId: 'missing',
     })).toThrow(expect.objectContaining({

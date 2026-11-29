@@ -11,7 +11,7 @@
 | `~/.config/cc-slack-bridge/mac-agent-safety.json` | `claudeSettingsPath`、`codexProfile`、`repositoriesRoot`、任意の `additionalWorkingDirectories`・`credentialHosts`・`localMcpServers` |
 | `claudeSettingsPath` が指す JSON | Claude の sandbox、ファイル許可・拒否、URL による MCP 許可、必要な hook と plugin |
 | `~/.codex/<codexProfile>.config.toml` | Codex の `default_permissions`、`approval_policy`、`features`、`permissions` |
-| `schedule-config.json` | Slack・workspace・実行モデルの既定値。安全設定のファイルとは別に管理する |
+| `config.json` | Slack・workspace・実行モデルの既定値。安全設定のファイルとは別に管理する |
 
 `repositoriesRoot` と追加ディレクトリは実在する絶対パスを指定する。
 Claude では、それぞれに必要なファイル許可も指定する。

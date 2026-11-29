@@ -5,8 +5,7 @@ node_modules
 data/
 .env
 .playwright-cli/
-schedule-config.json.bak
-routines.json.bak
+config.json.bak
 .qa-reports/
 /.agents/
 .superpowers/
@@ -17,7 +16,7 @@ __pycache__/
 
 # Local settings and integrations
 /local/
-/schedule-config.json
+/config.json
 /allowlist.json
 /bot-profiles/*
 !/bot-profiles/assistant/

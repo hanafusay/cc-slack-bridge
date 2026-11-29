@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   makeThreadKey,
-  migrateLegacyThreadStore,
   ThreadStoreSchemaError,
+  validateCurrentThreadStore,
 } from '../../../lib/bridge/conversation/thread-store-schema.mjs';
 
 describe('makeThreadKey', () => {
@@ -12,29 +12,8 @@ describe('makeThreadKey', () => {
   });
 });
 
-describe('migrateLegacyThreadStore', () => {
-  it('moves legacy Claude and Codex sessions into independent engine slots', () => {
-    const migrated = migrateLegacyThreadStore({
-      '1786000000.123456': {
-        channel: 'C_ONE', sessionId: 'claude-session', lastProcessedTs: '1786000010.000001',
-        workspaceId: 'assistant', origin: 'user', createdAt: '2026-08-14T00:00:00Z',
-      },
-      '1786000001.123456': {
-        channel: 'C_ONE', engine: 'codex', sessionId: 'codex-session',
-        lastProcessedTs: '1786000020.000002', origin: 'user',
-      },
-    }, ({ workspaceId }) => workspaceId || 'assistant');
-
-    expect(migrated['C_ONE:1786000000.123456']).toMatchObject({
-      channel: 'C_ONE', threadTs: '1786000000.123456', workspaceId: 'assistant',
-      sessions: { claude: { sessionId: 'claude-session', lastProcessedTs: '1786000010.000001' } },
-    });
-    expect(migrated['C_ONE:1786000001.123456']).toMatchObject({
-      sessions: { codex: { sessionId: 'codex-session', lastProcessedTs: '1786000020.000002' } },
-    });
-  });
-
-  it('keeps an already migrated entry with both engine sessions', () => {
+describe('validateCurrentThreadStore', () => {
+  it('accepts an entry with independent Claude and Codex sessions', () => {
     const entry = {
       channel: 'C_ONE', threadTs: '1786000000.123456', workspaceId: 'assistant',
       sessions: {
@@ -42,29 +21,30 @@ describe('migrateLegacyThreadStore', () => {
         codex: { sessionId: 'codex-session', lastProcessedTs: '2' },
       },
     };
-    expect(migrateLegacyThreadStore({ 'C_ONE:1786000000.123456': entry }, () => 'unused'))
-      .toEqual({ 'C_ONE:1786000000.123456': entry });
+    const data = { 'C_ONE:1786000000.123456': entry };
+
+    expect(validateCurrentThreadStore(data)).toBe(data);
   });
 
   it('rejects an unknown engine instead of silently dropping its session', () => {
-    expect(() => migrateLegacyThreadStore({
+    expect(() => validateCurrentThreadStore({
       'C_ONE:1786000000.123456': {
         channel: 'C_ONE', threadTs: '1786000000.123456',
         sessions: { future_engine: { sessionId: 'do-not-drop' } },
       },
-    })).toThrow('Thread store migration validation failed');
+    })).toThrow('Thread store validation failed');
   });
 
   it.each([
     ['non-object root', [], 'invalid_root'],
-    ['missing channel', { '1.0': { sessionId: 'do-not-expose' } }, 'invalid_entry'],
-    ['missing session id', { '1.0': { channel: 'C_ONE' } }, 'invalid_entry'],
+    ['missing channel', { 'C_ONE:1.0': { threadTs: '1.0', sessions: { claude: { sessionId: 'do-not-expose' } } } }, 'invalid_entry'],
+    ['missing session id', { 'C_ONE:1.0': { channel: 'C_ONE', threadTs: '1.0', sessions: { claude: {} } } }, 'invalid_entry'],
   ])('rejects %s with a fixed error that does not expose stored values', (_name, input, code) => {
     let error;
-    try { migrateLegacyThreadStore(input, () => 'assistant'); } catch (caught) { error = caught; }
+    try { validateCurrentThreadStore(input); } catch (caught) { error = caught; }
     expect(error).toBeInstanceOf(ThreadStoreSchemaError);
     expect(error.code).toBe(code);
-    expect(error.message).toBe('Thread store migration validation failed');
+    expect(error.message).toBe('Thread store validation failed');
     expect(error.message).not.toContain('do-not-expose');
   });
 });

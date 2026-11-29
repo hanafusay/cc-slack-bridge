@@ -2,7 +2,7 @@
 
 > **いつ読むか:** 対話応答に使うCLIをclaudeとcodexで切り替えるとき。モデルの変更もここ。
 
-スキル実行に使うCLIを `schedule-config.json` の設定で切り替える。コード変更は不要。
+エージェント実行に使うCLIを `config.json` の設定で切り替える。コード変更は不要。
 
 ## 設定キー
 
@@ -18,7 +18,7 @@ listener経路（メンション・スレッド返信）は `defaults.engine` �
 
 ## 切替手順
 
-1. `schedule-config.json` の `defaults.engine` を変更し、必要ならモデル設定も追加する
+1. `config.json` の `defaults.engine` を変更し、必要ならモデル設定も追加する
 2. listenerを再起動する
 
 ```bash

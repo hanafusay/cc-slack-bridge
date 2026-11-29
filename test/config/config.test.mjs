@@ -18,7 +18,6 @@ describe('runtime config path', () => {
     const configPath = join(directory, 'config.json');
     const writeConfig = (engine) => writeFileSync(configPath, JSON.stringify({
       defaults: { engine },
-      skills: {},
       slack: { authorizedUser: 'UTEST', channel: 'CTEST' },
     }));
     writeConfig('codex');
@@ -38,7 +37,6 @@ describe('runtime config path', () => {
     const configPath = join(directory, 'config.json');
     const writeConfig = (cwd) => writeFileSync(configPath, JSON.stringify({
       defaults: { cwd, botProfile: 'assistant' },
-      skills: {},
       slack: { authorizedUser: 'UTEST', channel: 'CTEST' },
     }));
     writeConfig('/tmp/assistant-one');
@@ -69,7 +67,7 @@ describe('ADMIN_CHANNEL', () => {
   const loadWith = async (slackConfig) => {
     directory = mkdtempSync(join(tmpdir(), 'cc-slack-bridge-admin-channel-'));
     const configPath = join(directory, 'config.json');
-    writeFileSync(configPath, JSON.stringify({ defaults: {}, skills: {}, slack: slackConfig }));
+    writeFileSync(configPath, JSON.stringify({ defaults: {}, slack: slackConfig }));
     vi.stubEnv('CC_SLACK_BRIDGE_CONFIG_PATH', configPath);
     vi.resetModules();
     return import('../../lib/config/config.mjs');

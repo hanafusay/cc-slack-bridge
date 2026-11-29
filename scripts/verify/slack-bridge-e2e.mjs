@@ -9,7 +9,7 @@
  * - thread-store CRUD
  * - listener ルーティングロジック（bot無視、メンション判定、スレッド判定）
  * - スレッドコンテキスト取得
- * - Runner: Slack 投稿 + thread-store 保存
+ * - 実行結果のSlack投稿 + thread-store 保存
  */
 
 import { saveThread, getThread, removeThread } from '../../lib/bridge/conversation/thread-store.mjs';
@@ -170,9 +170,9 @@ console.log('\n=== \u30b9\u30ec\u30c3\u30c9\u30b3\u30f3\u30c6\u30ad\u30b9\u30c8\
 }
 
 // ============================================================
-// Runner: Slack 投稿 + thread-store 保存 + Block Kit フォーマット検証
+// 実行結果のSlack投稿 + thread-store 保存 + Block Kit フォーマット検証
 // ============================================================
-console.log('\n=== Runner: Slack \u6295\u7a3f + thread-store \u4fdd\u5b58 ===');
+console.log('\n=== 実行結果のSlack \u6295\u7a3f + thread-store \u4fdd\u5b58 ===');
 {
   try {
     // 1. 進捗メッセージ（formatProgressBlocks）で初期投稿
@@ -185,14 +185,14 @@ console.log('\n=== Runner: Slack \u6295\u7a3f + thread-store \u4fdd\u5b58 ===');
     assert(!!messageTs, `postBlockKit (progress) succeeded (ts=${messageTs})`);
 
     await saveThread(CHANNEL, messageTs, {
-      sessions: { claude: { sessionId: 'test-session-runner' } },
-      origin: 'runner:daily-summary',
+      sessions: { claude: { sessionId: 'test-session-verify' } },
+      origin: 'verify:posting',
       createdAt: new Date().toISOString(),
     });
 
     const stored = getThread(CHANNEL, messageTs);
-    assert(stored?.sessions?.claude?.sessionId === 'test-session-runner', 'thread-store entry saved');
-    assert(stored?.origin === 'runner:daily-summary', 'origin preserved');
+    assert(stored?.sessions?.claude?.sessionId === 'test-session-verify', 'thread-store entry saved');
+    assert(stored?.origin === 'verify:posting', 'origin preserved');
 
     // 2. 完了メッセージ（formatFinalBlocks）で更新
     const finalBlocks = formatFinalBlocks({
@@ -215,11 +215,11 @@ console.log('\n=== Runner: Slack \u6295\u7a3f + thread-store \u4fdd\u5b58 ===');
     assert(true, 'postBlockKit with formatFinalBlocks (reply) succeeded');
 
     // resume lookup works
-    assert(getThread(CHANNEL, messageTs)?.sessions?.claude?.sessionId === 'test-session-runner', 'thread-store lookup works for resume');
+    assert(getThread(CHANNEL, messageTs)?.sessions?.claude?.sessionId === 'test-session-verify', 'thread-store lookup works for resume');
 
     await removeThread(CHANNEL, messageTs);
   } catch (err) {
-    console.error(`  \u274c Runner test failed: ${err.message}`);
+    console.error(`  \u274c execution posting test failed: ${err.message}`);
     failed++;
   }
 }

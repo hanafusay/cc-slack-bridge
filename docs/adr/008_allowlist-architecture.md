@@ -24,9 +24,9 @@ cc-slack-bridge のメンション応答ロジックは長らく単一ユーザ�
 
 ## 理由
 
-### `schedule-config.json` に同居させない
+### `config.json` に同居させない
 
-`schedule-config.json` は launchd plist 生成のソースであり、`make setup-launchd` で頻繁に再生成される。許可リストを同居させると、編集ミスが他の設定を巻き込む。許可リストは独立ファイルとして分離し、責務を切り離す。
+`config.json` はチャンネル、workspace、実行エンジンなど bridge 全体の基盤設定である。許可リストを同居させると、編集ミスが他の設定を巻き込む。許可リストは独立ファイルとして分離し、責務を切り離す。
 
 ### Slack User ID をプライマリにする
 

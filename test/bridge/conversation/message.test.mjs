@@ -499,8 +499,7 @@ describe('handleMessage', () => {
     expect(executor.executeInThread).not.toHaveBeenCalled();
   });
 
-  // 応答ポリシー anyone（要求11・ADR-017）: workspaceでコンテキストが分離されているため、
-  // そのチャンネルに投稿できる人なら誰でも承認フローなしで直接応答する。
+  // 応答ポリシー anyone: そのチャンネルに投稿できる人なら誰でも承認フローなしで直接応答する。
   it('anyoneポリシーのworkspaceでは許可リスト外ユーザーの@botメンションに直接応答する', async () => {
     config.workspaceRuntime = {
       runtimeBot: 'helper',
